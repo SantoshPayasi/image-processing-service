@@ -2,9 +2,11 @@ const express = require("express");
 const { imageProcessing } = require("./image-processing");
 const multer = require("multer");
 
+const cors = require("cors");
 const app = express();
+app.use(cors());
 
-const port = process.env.PORT || 3001;
+const port = process.env.PORT || 3002;
 
 const storage = multer.memoryStorage();
 

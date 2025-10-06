@@ -14,11 +14,11 @@ const imageProcessing = async (request, response, next) => {
 
         // Conditional compression based on file size
         if (fileSizeInMB > 2) {
-            // More aggressive compression for larger files
-            processingPipeline = processingPipeline.webp({ quality: 20 });
+            // Compress larger files to webp with high quality
+            processingPipeline = processingPipeline.webp({ quality: 80 });
         } else {
-            // Higher quality for smaller files
-            processingPipeline = processingPipeline.webp({ quality: 90 });
+            // For smaller files, just convert to webp without much compression
+            processingPipeline = processingPipeline.webp({ quality: 95 });
         }
 
         const outputBuffer = await processingPipeline.toBuffer();
